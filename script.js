@@ -106,20 +106,25 @@ const products = [
     size: "Informasi ukuran tersedia melalui admin",
     color: "Putih, abu-abu, dan aksen gold",
     featured: true
+  },
+  {
+    id: 10,
+    name: "Sofa Diandra Model-321",
+    category: "Kursi",
+    price: 0,
+    image: "assets/Sofa Diandra Model-321.png",
+    description: "Sofa elegan model terbaru dengan sandaran empuk, aksen gold, dan rangka kokoh.",
+    material: "Fabric premium dan rangka kayu",
+    size: "Informasi ukuran tersedia melalui admin",
+    color: "Pilihan warna dapat ditanyakan",
+    featured: true
   }
 ];
-
-const rupiah = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0
-});
 
 const productGrid = document.querySelector("#product-grid");
 const featuredGrid = document.querySelector("#featured-grid");
 const searchInput = document.querySelector("#product-search");
 const categoryFilter = document.querySelector("#category-filter");
-const priceSort = document.querySelector("#price-sort");
 const resultsCount = document.querySelector("#results-count");
 const emptyState = document.querySelector("#empty-state");
 const productDialog = document.querySelector("#product-dialog");
@@ -137,7 +142,7 @@ function adminMessage() {
 }
 
 function productMessage(product) {
-  return `Halo Admin Mebel Berkah Mandiri, saya tertarik dengan produk ${product.name} dengan harga ${rupiah.format(product.price)}. Apakah produk ini masih tersedia?`;
+  return `Halo Admin Mebel Berkah Mandiri, saya tertarik dengan produk ${product.name}. Mohon informasi harga, ukuran, dan ketersediaannya.`;
 }
 
 function productCard(product) {
@@ -151,7 +156,7 @@ function productCard(product) {
         <p class="product-category">${product.category}</p>
         <h3 class="product-title">${product.name}</h3>
         <p class="product-description">${product.description}</p>
-        <p class="product-price">${rupiah.format(product.price)}</p>
+        <p class="product-price">Harga via admin</p>
         <div class="product-actions">
           <button class="button button-light" type="button" data-details="${product.id}">Lihat Detail</button>
           <a class="button button-dark" href="${whatsappUrl(productMessage(product))}" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
@@ -168,7 +173,7 @@ function featuredCard(product) {
       <div class="featured-info">
         <p class="product-category">${product.category}</p>
         <h3>${product.name}</h3>
-        <p class="featured-price">${rupiah.format(product.price)}</p>
+        <p class="featured-price">Harga via admin</p>
         <div class="featured-actions">
           <button class="button button-light" type="button" data-details="${product.id}">Lihat Detail</button>
           <a class="button button-dark" href="${whatsappUrl(productMessage(product))}" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
@@ -181,15 +186,12 @@ function featuredCard(product) {
 function getVisibleProducts() {
   const query = searchInput.value.trim().toLocaleLowerCase("id-ID");
   const category = categoryFilter.value;
-  const sort = priceSort.value;
   const visible = products.filter((product) => {
     const matchesName = product.name.toLocaleLowerCase("id-ID").includes(query);
     const matchesCategory = category === "all" || product.category === category;
     return matchesName && matchesCategory;
   });
 
-  if (sort === "low-high") visible.sort((a, b) => a.price - b.price);
-  if (sort === "high-low") visible.sort((a, b) => b.price - a.price);
   return visible;
 }
 
@@ -213,7 +215,7 @@ function showProductDetails(productId) {
       <div class="dialog-info">
         <p class="product-category">${product.category}</p>
         <h2 id="dialog-title">${product.name}</h2>
-        <p class="dialog-price">${rupiah.format(product.price)}</p>
+        <p class="dialog-price">Harga via admin</p>
         <p class="dialog-description">${product.description}</p>
         <dl class="dialog-specs">
           <div><dt>Material</dt><dd>${product.material}</dd></div>
@@ -231,13 +233,11 @@ function showProductDetails(productId) {
 function resetFilters() {
   searchInput.value = "";
   categoryFilter.value = "all";
-  priceSort.value = "default";
   renderProducts();
 }
 
 searchInput.addEventListener("input", renderProducts);
 categoryFilter.addEventListener("change", renderProducts);
-priceSort.addEventListener("change", renderProducts);
 document.querySelector("#reset-filters").addEventListener("click", resetFilters);
 document.querySelector("#empty-reset").addEventListener("click", resetFilters);
 

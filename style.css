@@ -93,7 +93,7 @@ h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 37px; }
 .section-heading h2 { font-size: clamp(39px, 4vw, 53px); }
 .section-subtitle { margin: 0 0 7px; color: var(--muted); font-size: 12px; }
-.catalog-toolbar { display: grid; grid-template-columns: minmax(210px, 1fr) 190px 190px auto; align-items: center; gap: 10px; padding: 13px; background: var(--cream); }
+.catalog-toolbar { display: grid; grid-template-columns: minmax(210px, 1fr) 190px auto; align-items: center; gap: 10px; padding: 13px; background: var(--cream); }
 .search-field, .select-field { height: 46px; display: flex; align-items: center; background: #fff; border: 1px solid #eeeae2; }
 .search-field { gap: 11px; padding: 0 13px; }
 .search-field svg { width: 17px; height: 17px; fill: none; stroke: #8d887f; stroke-width: 1.6; flex-shrink: 0; }
