@@ -94,6 +94,18 @@ const products = [
     material: "Kayu olahan berkualitas",
     size: "Informasi ukuran tersedia melalui admin",
     color: "Pilihan warna dapat ditanyakan"
+  },
+  {
+    id: 9,
+    name: "Buffet TV",
+    category: "Rak dan Bufet",
+    price: 1700000,
+    image: "assets/buffet-tv.png",
+    description: "Buffet TV elegan dengan desain modern, ruang penyimpanan luas, dan sentuhan warna kayu serta gold.",
+    material: "Kayu olahan dan aksen gold",
+    size: "Informasi ukuran tersedia melalui admin",
+    color: "Putih, abu-abu, dan aksen gold",
+    featured: true
   }
 ];
 
